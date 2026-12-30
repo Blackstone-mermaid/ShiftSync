@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-charcoal-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  .dark body {
+    @apply bg-background-dark text-charcoal-50;
+  }
+
+  ::selection {
+    @apply bg-pale text-forest;
+  }
+
+  /* Visible, consistent keyboard focus */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/40 ring-offset-1 ring-offset-background;
+  }
+}
+
+@layer components {
+  /* Page transition: fade with 8px upward slide, 250ms */
+  .page-enter {
+    animation: fadeUp 250ms ease-out both;
+  }
+
+  /* Staggered card entrance — set --i for order */
+  .stagger-item {
+    animation: fadeUp 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+
+  /* Gradient hero card — use sparingly on key cards only */
+  .hero-gradient {
+    background: linear-gradient(135deg, #0F3D2A 0%, #1B6B47 55%, #2E9163 100%);
+  }
+
+  .dark .hero-gradient {
+    background: linear-gradient(135deg, #0B2A1D 0%, #145C43 60%, #1B6B47 100%);
+  }
+
+  /* Skeleton shimmer */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, #EEF2F0 25%, #E3EAE6 50%, #EEF2F0 75%);
+    background-size: 800px 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  .dark .skeleton {
+    background: linear-gradient(90deg, #1A2A22 25%, #24352C 50%, #1A2A22 75%);
+    background-size: 800px 100%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-charcoal-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-charcoal-400;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-charcoal-700;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  @apply bg-charcoal-600;
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
