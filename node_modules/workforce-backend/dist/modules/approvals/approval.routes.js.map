@@ -1,0 +1,1 @@
+{"version":3,"file":"approval.routes.js","sourceRoot":"","sources":["../../../src/modules/approvals/approval.routes.ts"],"names":[],"mappings":";;AAAA,qCAAiC;AACjC,+DAA2D;AAE3D,MAAM,MAAM,GAAG,IAAA,gBAAM,GAAE,CAAC;AAExB,MAAM,CAAC,GAAG,CAAC,UAAU,EAAE,wCAAkB,CAAC,UAAU,CAAC,CAAC;AACtD,MAAM,CAAC,GAAG,CAAC,aAAa,EAAE,wCAAkB,CAAC,aAAa,CAAC,CAAC;AAE5D,kBAAe,MAAM,CAAC"}
